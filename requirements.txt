@@ -1,0 +1,8 @@
+opencv-python
+numpy
+matplotlib
+scikit-learn
+tensorflow
+flask
+flask-cors
+werkzeug

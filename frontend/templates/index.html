@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURAL ACTION CLASSIFIER</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Neural Action<br>Classifier</h1>
+            <p class="subtitle">SYSTEM v1.0 // CNN-LSTM HYBRID ARCHITECTURE</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-card">
+                <div class="drop-zone" id="drop-zone">
+                    <i class="fas fa-cloud-upload-alt icon-upload"></i>
+                    <h3>INITIALIZE DATA STREAM</h3>
+                    <p style="color: #666; margin-top: 0.5rem; font-size: 0.9rem;">Drag video file or click to browse</p>
+                    <input type="file" id="file-input" accept="video/*">
+                </div>
+                
+                <div id="file-info" style="margin-top: 1rem; display: none;">
+                    <p id="filename" style="font-family: 'Space Mono'; color: var(--accent-color);"></p>
+                </div>
+                
+                <button id="analyze-btn" style="margin-top: 2rem; padding: 1rem 3rem; background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); font-family: 'Space Mono'; cursor: pointer; transition: 0.3s; display: none;">ERROR: NO INPUT</button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="result-card">
+                <div class="monitor" id="monitor">
+                    <div class="monitor-scanline"></div>
+                    <p class="monitor-text">WAITING FOR INPUT...</p>
+                    <video id="result-video" loop muted playsinline></video>
+                </div>
+
+                <div class="analysis-panel">
+                    <div class="data-row">
+                        <span class="label">STATUS:</span>
+                        <span class="value" id="status-text">STANDBY</span>
+                    </div>
+                    
+                    <div class="loader" id="loader"></div>
+
+                    <div id="results" style="display: none;">
+                        <div class="data-row">
+                            <span class="label">DETECTED ACTION:</span>
+                            <span class="value" id="action-result" style="font-size: 1.2rem;">--</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label">CONFIDENCE:</span>
+                            <span class="value" id="confidence-result">0%</span>
+                        </div>
+                        <div class="confidence-bar-container">
+                            <div class="confidence-bar" id="confidence-bar"></div>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem; border-top: 1px solid #222; padding-top: 1rem;">
+                           <p style="font-size: 0.8rem; color: #666; font-family: 'Space Mono'; margin-bottom: 0.5rem;">TOP PREDICTIONS</p> 
+                           <div id="top-predictions-list">
+                               <!-- Dynamic Content -->
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
